@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Little Light Library — Gentle books for hard feelings</title>
+  <meta name="description" content="Little Light Library creates emotionally thoughtful children's books and caregiver resources for kids navigating grief, foster care, separation, disability, anxiety, and big life changes.">
+  <link rel="canonical" href="Home.dc.html">
+  <!-- The site's pages live in *.dc.html files rendered by support.js.
+       This page is the entry point and forwards visitors to the Home page. -->
+  <meta http-equiv="refresh" content="0; url=Home.dc.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Nunito:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin: 0; height: 100%; }
+    body {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 100vh; text-align: center;
+      font-family: Nunito, system-ui, sans-serif; color: #4F577A;
+      background: linear-gradient(180deg, #FFFCF7 0%, #F3E7D7 100%);
+    }
+    .lll-loader { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 24px; }
+    .lll-star { color: #DCA952; font-size: 26px; animation: lll-glow 3s ease-in-out infinite; }
+    .lll-title { font-family: Lora, Georgia, serif; font-weight: 600; font-size: 22px; color: #32333C; }
+    .lll-link { font-weight: 700; color: #4F577A; }
+    @keyframes lll-glow { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .lll-star { animation: none; } }
+  </style>
+</head>
+<body>
+  <main class="lll-loader">
+    <span class="lll-star" aria-hidden="true">✦</span>
+    <p class="lll-title">Little Light Library</p>
+    <p>Opening the library… <a class="lll-link" href="Home.dc.html">Enter here →</a></p>
+  </main>
+  <script>window.location.replace('Home.dc.html');</script>
+</body>
+</html>

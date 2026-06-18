@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; }
+    @keyframes lll-twinkle { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.9; } }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</helmet>
+<footer style="position: relative; overflow: hidden; background: linear-gradient(180deg, #434A6D 0%, #393F5E 100%); color: #F3E7D7; font-family: Nunito, sans-serif;">
+  <span aria-hidden="true" style="position: absolute; top: 48px; left: 8%; color: #F7D98B; font-size: 14px; animation: lll-twinkle 5s ease-in-out infinite;">✦</span>
+  <span aria-hidden="true" style="position: absolute; top: 110px; left: 22%; color: #F7D98B; font-size: 9px; opacity: 0.6; animation: lll-twinkle 7s ease-in-out 1.2s infinite;">✦</span>
+  <span aria-hidden="true" style="position: absolute; top: 60px; right: 14%; color: #F7D98B; font-size: 11px; animation: lll-twinkle 6s ease-in-out 0.6s infinite;">✦</span>
+  <span aria-hidden="true" style="position: absolute; top: 160px; right: 6%; color: #F7D98B; font-size: 8px; opacity: 0.5; animation: lll-twinkle 8s ease-in-out 2s infinite;">✦</span>
+  <div aria-hidden="true" style="position: absolute; top: -120px; left: 50%; transform: translateX(-50%); width: 560px; height: 280px; background: radial-gradient(ellipse at center, rgba(247,217,139,0.14) 0%, rgba(247,217,139,0) 70%); pointer-events: none;"></div>
+  <div style="max-width: 1240px; margin: 0 auto; padding: 72px 32px 36px; position: relative;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 48px; align-items: start;">
+      <div style="display: flex; flex-direction: column; gap: 16px; max-width: 320px;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 999px; background: rgba(247,217,139,0.12); border: 1px solid rgba(247,217,139,0.35);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5l2.1 5.2 5.6.4-4.3 3.6 1.4 5.5L12 14.2l-4.8 3 1.4-5.5-4.3-3.6 5.6-.4L12 2.5z" fill="#F7D98B"/></svg>
+          </span>
+          <span style="display: flex; flex-direction: column; line-height: 1.15;">
+            <span style="font-family: Lora, serif; font-weight: 600; font-size: 22px; color: #FFFCF7;">Little Light</span>
+            <span style="font-weight: 700; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: #A9AFD4;">Library</span>
+          </span>
+        </div>
+        <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #D7DBEE;">Gentle books and free caregiver resources for children navigating grief, foster care, separation, disability, and big life changes.</p>
+        <p style="margin: 0; font-family: Lora, serif; font-style: italic; font-size: 15px; color: #F7D98B;">A quiet place to find the right story.</p>
+      </div>
+      <nav aria-label="Library links" style="display: flex; flex-direction: column; gap: 12px;">
+        <span style="font-weight: 800; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #A9AFD4;">The Library</span>
+        <a href="Books.dc.html" style="color: #F3E7D7; text-decoration: none; font-size: 15px; font-weight: 600;" style-hover="color: #F7D98B;">Books</a>
+        <a href="Series.dc.html" style="color: #F3E7D7; text-decoration: none; font-size: 15px; font-weight: 600;" style-hover="color: #F7D98B;">Series</a>
+        <a href="Resources.dc.html" style="color: #F3E7D7; text-decoration: none; font-size: 15px; font-weight: 600;" style-hover="color: #F7D98B;">Free Resources</a>
+        <a href="Suggest.dc.html" style="color: #F3E7D7; text-decoration: none; font-size: 15px; font-weight: 600;" style-hover="color: #F7D98B;">Suggest a Book</a>
+      </nav>
+      <nav aria-label="Support links" style="display: flex; flex-direction: column; gap: 12px;">
+        <span style="font-weight: 800; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #A9AFD4;">Support</span>
+        <a href="Caregivers.dc.html" style="color: #F3E7D7; text-decoration: none; font-size: 15px; font-weight: 600;" style-hover="color: #F7D98B;">For Caregivers</a>
+        <a href="Accessibility.dc.html" style="color: #F3E7D7; text-decoration: none; font-size: 15px; font-weight: 600;" style-hover="color: #F7D98B;">Accessibility</a>
+        <a href="About.dc.html" style="color: #F3E7D7; text-decoration: none; font-size: 15px; font-weight: 600;" style-hover="color: #F7D98B;">About Us</a>
+      </nav>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <span style="font-weight: 800; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #A9AFD4;">Say Hello</span>
+        <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #D7DBEE;">hello<span>@</span>littlelightlibrary.org</p>
+        <p style="margin: 0; font-size: 14px; line-height: 1.7; color: #A9AFD4;">Every free resource works without an account. Nothing to sign up for — just take what helps.</p>
+      </div>
+    </div>
+    <div style="margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(169,175,212,0.25); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;">
+      <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #A9AFD4; max-width: 640px;">Little Light Library resources are educational and supportive, not a replacement for professional mental health care.</p>
+      <p style="margin: 0; font-size: 13px; color: #A9AFD4;">© 2026 Little Light Library · Made with story, research, and comfort design</p>
+    </div>
+  </div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1280, &quot;height&quot;: 460}}"></script>
+</body>
+</html>

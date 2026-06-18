@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <title>Free Resources — Little Light Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; background: #FFFCF7; }
+    @keyframes lll-twinkle { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+    @keyframes lll-glow { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.9; } }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</helmet>
+<div data-screen-label="Resources" style="font-family: Nunito, sans-serif; color: #32333C; background: #FFFCF7;">
+  <dc-import name="Nav" active="resources" hint-size="100%,78px"></dc-import>
+
+  <!-- Nightlight intro -->
+  <section style="position: relative; overflow: hidden; background: linear-gradient(180deg, #4F577A 0%, #434A6D 100%);">
+    <span aria-hidden="true" style="position: absolute; top: 60px; left: 10%; color: #F7D98B; font-size: 14px; animation: lll-twinkle 5s ease-in-out infinite;">✦</span>
+    <span aria-hidden="true" style="position: absolute; top: 130px; left: 24%; color: #F7D98B; font-size: 9px; opacity: 0.6; animation: lll-twinkle 7s ease-in-out 1.4s infinite;">✦</span>
+    <span aria-hidden="true" style="position: absolute; top: 80px; right: 14%; color: #F7D98B; font-size: 11px; animation: lll-twinkle 6s ease-in-out 0.7s infinite;">✦</span>
+    <span aria-hidden="true" style="position: absolute; bottom: 50px; right: 26%; color: #A9AFD4; font-size: 9px; opacity: 0.6; animation: lll-twinkle 8s ease-in-out 2s infinite;">✦</span>
+    <div aria-hidden="true" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 720px; height: 380px; background: radial-gradient(ellipse at center, rgba(247,217,139,0.16) 0%, rgba(247,217,139,0) 70%); pointer-events: none; animation: lll-glow 7s ease-in-out infinite;"></div>
+    <div style="max-width: 1240px; margin: 0 auto; padding: 80px 32px 72px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; position: relative;">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a6 6 0 016 6c0 2.2-1.2 3.6-2.2 4.8-.7.8-1.3 1.6-1.3 2.7h-5c0-1.1-.6-1.9-1.3-2.7C7.2 12.6 6 11.2 6 9a6 6 0 016-6z" stroke="#F7D98B" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 19.5h4M10.7 21.5h2.6" stroke="#F7D98B" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <h1 style="margin: 0; font-family: Lora, serif; font-weight: 600; font-size: clamp(34px, 4vw, 50px); color: #FFFCF7;">The Resource Library</h1>
+      <p style="margin: 0; font-size: 18px; line-height: 1.75; color: #D7DBEE; max-width: 600px; text-wrap: pretty;">Gentle resources for hard moments. Every printable, guide, and activity here is free — no login, no email, no hassle.</p>
+      <span style="display: inline-flex; align-items: center; gap: 8px; background: rgba(247,217,139,0.12); border: 1px solid rgba(247,217,139,0.35); color: #F7D98B; font-weight: 700; font-size: 13px; padding: 8px 18px; border-radius: 999px;">✦ Always free · Always open</span>
+    </div>
+  </section>
+
+  <!-- Filters -->
+  <section style="max-width: 1240px; margin: 0 auto; padding: 48px 32px 36px;">
+    <div role="group" aria-label="Filter resources by category" style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+      <sc-for list="{{ filters }}" as="f" hint-placeholder-count="8">
+        <button onClick="{{ f.pick }}" style="{{ f.style }}" style-hover="border-color: #4F577A;">{{ f.label }}</button>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- Resource shelf -->
+  <section style="max-width: 1240px; margin: 0 auto; padding: 0 32px 80px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px;">
+      <sc-for list="{{ resources }}" as="r" hint-placeholder-count="10">
+        <article style="background: #FFFCF7; border: 1px solid rgba(128,135,184,0.22); border-radius: 22px; padding: 26px 26px 24px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 4px 16px rgba(79,87,122,0.07); transition: transform 0.3s ease, box-shadow 0.3s ease;" style-hover="transform: translateY(-4px); box-shadow: 0 14px 28px rgba(79,87,122,0.14);">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+            <span style="{{ r.chipStyle }}">{{ r.format }}</span>
+            <span aria-hidden="true" style="color: #DCA952; font-size: 13px;">✦</span>
+          </div>
+          <h2 style="margin: 0; font-family: Lora, serif; font-weight: 600; font-size: 21px; line-height: 1.3; color: #32333C;">{{ r.title }}</h2>
+          <p style="margin: 0; font-size: 14px; line-height: 1.65; color: #4F577A; flex: 1;">{{ r.helps }}</p>
+          <button onClick="{{ r.download }}" style="font-family: Nunito, sans-serif; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #DCA952, #C99238); color: #FFFCF7; font-weight: 800; font-size: 14px; padding: 11px 22px; border-radius: 999px; border: none; cursor: pointer; box-shadow: 0 4px 12px rgba(220,169,82,0.35); transition: transform 0.25s ease, box-shadow 0.25s ease;" style-hover="transform: translateY(-2px); box-shadow: 0 8px 18px rgba(220,169,82,0.45);">{{ r.buttonLabel }}</button>
+        </article>
+      </sc-for>
+    </div>
+    <sc-if value="{{ showEmpty }}" hint-placeholder-val="{{ false }}">
+      <div style="background: #F3E7D7; border-radius: 24px; padding: 56px 32px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px;">
+        <span aria-hidden="true" style="color: #DCA952; font-size: 22px;">✦</span>
+        <p style="margin: 0; font-family: Lora, serif; font-style: italic; font-size: 22px; color: #4F577A;">More resources for this shelf are on their way.</p>
+      </div>
+    </sc-if>
+  </section>
+
+  <!-- Related books -->
+  <section style="background: #F3E7D7;">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 64px 32px; display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap;">
+      <div style="display: flex; flex-direction: column; gap: 10px; max-width: 560px;">
+        <h2 style="margin: 0; font-family: Lora, serif; font-weight: 600; font-size: 28px; color: #32333C;">Pair a printable with a story</h2>
+        <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #4F577A;">These resources work best alongside our books — each one connects to a story theme.</p>
+      </div>
+      <a href="Books.dc.html" style="text-decoration: none; display: inline-block; white-space: nowrap; background: #4F577A; color: #FFFCF7; font-weight: 800; font-size: 15px; padding: 15px 28px; border-radius: 999px; box-shadow: 0 6px 16px rgba(79,87,122,0.3); transition: transform 0.25s ease;" style-hover="transform: translateY(-2px);">Browse the books</a>
+    </div>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,460px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { filter: "All", downloaded: {} };
+
+  renderVals() {
+    const labels = ["All", "Foster Care", "Grief", "Big Feelings", "Bedtime", "Caregivers", "Classroom", "Accessibility"];
+    const data = [
+      { id: "feeling-chart", title: "Feeling Chart", helps: "For children learning to point at a feeling before they can say it. Includes a high-contrast version.", format: "Printable", tags: ["Big Feelings", "Classroom", "Accessibility"] },
+      { id: "memory-box", title: "Memory Box Worksheet", helps: "For children holding onto the people, pets, and places they love. A gentle keepsake activity.", format: "Activity", tags: ["Grief"] },
+      { id: "what-i-miss", title: "What I Miss Printable", helps: "A safe place to name what's missing — and keep it close on paper.", format: "Printable", tags: ["Grief", "Foster Care", "Big Feelings"] },
+      { id: "bedtime-cards", title: "Bedtime Reassurance Cards", helps: "Soft words for nighttime worries. Large-print, ready to read by nightlight.", format: "Printable", tags: ["Bedtime", "Accessibility"] },
+      { id: "gentle-questions", title: "Gentle Questions for Foster Parents", helps: "Quiet conversation openers for the first days and weeks of a new placement.", format: "Guide", tags: ["Foster Care", "Caregivers"] },
+      { id: "grief-guide", title: "Grief Conversation Guide", helps: "For adults helping a child talk about loss — what to say, and when to simply sit close.", format: "Guide", tags: ["Grief", "Caregivers"] },
+      { id: "safe-night", title: "Safe Night Script", helps: "A word-for-word script for the first nights in a new home, when everything feels unfamiliar.", format: "Guide", tags: ["Bedtime", "Foster Care", "Caregivers"] },
+      { id: "big-breather", title: "Big Feeling Breather", helps: "A one-page calming exercise children can follow on their own or with a class.", format: "Activity", tags: ["Big Feelings", "Classroom"] },
+      { id: "draw-miss", title: "Draw What You Miss", helps: "Some feelings come out in crayon before they come out in words. A drawing invitation.", format: "Activity", tags: ["Grief", "Big Feelings", "Classroom"] },
+      { id: "first-night", title: "First Night in a New Home Checklist", helps: "Small comforts that help a strange room feel a little safer, one night at a time.", format: "PDF", tags: ["Foster Care", "Bedtime", "Caregivers"] },
+    ];
+    const chipColors = {
+      Printable: { color: "#8087B8", bg: "rgba(128,135,184,0.13)" },
+      Activity: { color: "#5F7A6D", bg: "rgba(126,155,142,0.16)" },
+      Guide: { color: "#B68633", bg: "rgba(220,169,82,0.16)" },
+      PDF: { color: "#A96E6E", bg: "rgba(201,154,154,0.18)" },
+    };
+    const f = this.state.filter;
+    const pillBase = {
+      fontFamily: "Nunito, sans-serif", fontWeight: 700, fontSize: "14px",
+      padding: "10px 20px", borderRadius: "999px", cursor: "pointer",
+      transition: "background 0.25s ease, color 0.25s ease, border-color 0.25s ease",
+    };
+    const filters = labels.map((label) => ({
+      label,
+      pick: () => this.setState({ filter: label }),
+      style: label === f
+        ? { ...pillBase, background: "#4F577A", color: "#FFFCF7", border: "1.5px solid #4F577A", boxShadow: "0 4px 12px rgba(79,87,122,0.3)" }
+        : { ...pillBase, background: "#FFFCF7", color: "#4F577A", border: "1.5px solid rgba(128,135,184,0.45)" },
+    }));
+    const visible = data.filter((r) => f === "All" || r.tags.includes(f));
+    const resources = visible.map((r) => {
+      const c = chipColors[r.format];
+      const done = !!this.state.downloaded[r.id];
+      return {
+        ...r,
+        chipStyle: { fontSize: "12px", fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase", color: c.color, background: c.bg, padding: "5px 12px", borderRadius: "999px" },
+        buttonLabel: done ? "✓ Saved for you" : "Download Free",
+        download: () => this.setState((s) => ({ downloaded: { ...s.downloaded, [r.id]: true } })),
+      };
+    });
+    return { filters, resources, showEmpty: resources.length === 0 };
+  }
+}
+</script>
+</body>
+</html>

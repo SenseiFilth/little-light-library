@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <title>Books — Little Light Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; background: #FFFCF7; }
+    @keyframes lll-twinkle { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+    @keyframes lll-glow { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.9; } }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</helmet>
+<div data-screen-label="Books" style="font-family: Nunito, sans-serif; color: #32333C; background: #FFFCF7;">
+  <dc-import name="Nav" active="books" hint-size="100%,78px"></dc-import>
+
+  <!-- Page header -->
+  <section style="position: relative; overflow: hidden; background: linear-gradient(180deg, #F3E7D7 0%, #FFFCF7 100%);">
+    <span aria-hidden="true" style="position: absolute; top: 54px; left: 12%; color: #DCA952; font-size: 13px; animation: lll-twinkle 5s ease-in-out infinite;">✦</span>
+    <span aria-hidden="true" style="position: absolute; top: 96px; right: 14%; color: #8087B8; font-size: 10px; animation: lll-twinkle 7s ease-in-out 1.2s infinite;">✦</span>
+    <div style="max-width: 1240px; margin: 0 auto; padding: 72px 32px 40px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center;">
+      <span style="display: inline-flex; align-items: center; gap: 8px; background: rgba(128,135,184,0.12); border: 1px solid rgba(128,135,184,0.3); color: #4F577A; font-weight: 700; font-size: 13px; letter-spacing: 0.06em; padding: 8px 16px; border-radius: 999px;"><span aria-hidden="true" style="color: #DCA952;">✦</span> The library shelf</span>
+      <h1 style="margin: 0; font-family: Lora, serif; font-weight: 600; font-size: clamp(34px, 4vw, 50px); color: #32333C;">Books for brave little hearts</h1>
+      <p style="margin: 0; font-size: 18px; line-height: 1.75; color: #4F577A; max-width: 600px; text-wrap: pretty;">Stories that tell the truth softly. Every book comes with a free caregiver guide — no login, no hassle.</p>
+    </div>
+  </section>
+
+  <!-- Filters -->
+  <section style="max-width: 1240px; margin: 0 auto; padding: 8px 32px 40px;">
+    <div role="group" aria-label="Filter books by topic" style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+      <sc-for list="{{ filters }}" as="f" hint-placeholder-count="7">
+        <button onClick="{{ f.pick }}" style="{{ f.style }}" style-hover="border-color: #4F577A;">{{ f.label }}</button>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- Book grid -->
+  <section style="max-width: 1240px; margin: 0 auto; padding: 0 32px 96px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px;">
+
+      <sc-if value="{{ show1 }}" hint-placeholder-val="{{ true }}">
+      <article style="background: #FFFCF7; border: 1px solid rgba(128,135,184,0.22); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 18px rgba(79,87,122,0.07); transition: transform 0.3s ease, box-shadow 0.3s ease;" style-hover="transform: translateY(-4px); box-shadow: 0 16px 32px rgba(79,87,122,0.14);">
+        <div style="background: linear-gradient(165deg, #8087B8 0%, #6D74A6 100%); padding: 28px 28px 24px; display: flex; justify-content: center;">
+          <div style="width: 178px; aspect-ratio: 3 / 4; background: linear-gradient(180deg, #9CA2C9 0%, #7F86B7 100%); border-radius: 6px 14px 14px 6px; border-left: 7px solid #5D6494; box-shadow: 0 14px 26px rgba(50,51,60,0.3); padding: 16px 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative;">
+            <span style="font-size: 9px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #F3E7D7; background: rgba(50,51,60,0.22); padding: 3px 9px; border-radius: 999px;">Soft Landing</span>
+            <div aria-hidden="true" style="position: absolute; top: 42px; left: 50%; transform: translateX(-50%); width: 110px; height: 110px; background: radial-gradient(circle, rgba(247,217,139,0.5) 0%, rgba(247,217,139,0) 70%);"></div>
+            <svg width="92" height="92" viewBox="0 0 80 80" fill="none" aria-hidden="true" style="position: relative; margin-top: 6px;">
+              <rect x="22" y="38" width="36" height="24" rx="5" fill="#F3E7D7"/>
+              <path d="M32 38v-5a8 8 0 0116 0v5" stroke="#F3E7D7" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+              <ellipse cx="40" cy="49" rx="4.4" ry="5" fill="#8087B8"/>
+              <circle cx="33.5" cy="44" r="2.1" fill="#8087B8"/>
+              <circle cx="40" cy="42" r="2.1" fill="#8087B8"/>
+              <circle cx="46.5" cy="44" r="2.1" fill="#8087B8"/>
+              <path d="M62 16l1.7 4.2 4.5.3-3.4 2.9 1.1 4.4-3.9-2.4-3.8 2.4 1.1-4.4-3.5-2.9 4.6-.3L62 16z" fill="#F7D98B"/>
+            </svg>
+            <span style="font-family: Lora, serif; font-weight: 600; font-size: 15px; line-height: 1.3; color: #FFFCF7; text-align: center; margin-top: auto;">The Dog I Couldn’t Bring</span>
+          </div>
+        </div>
+        <div style="padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 12px; flex: 1;">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <span style="font-size: 12px; font-weight: 800; color: #8087B8; background: rgba(128,135,184,0.13); padding: 5px 12px; border-radius: 999px;">Soft Landing Stories</span>
+            <span style="font-size: 12px; font-weight: 800; color: #4F577A; background: #F3E7D7; padding: 5px 12px; border-radius: 999px;">Ages 4–8</span>
+          </div>
+          <h2 style="margin: 0; font-family: Lora, serif; font-weight: 600; font-size: 23px; color: #32333C;">The Dog I Couldn’t Bring</h2>
+          <p style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #DCA952;">Moving · Leaving a pet behind</p>
+          <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #4F577A;">When a new home can’t include a beloved dog, a child learns that missing someone is a kind of loving them.</p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 8px;">
+            <a href="Books.dc.html" style="text-decoration: none; display: inline-block; white-space: nowrap; background: #4F577A; color: #FFFCF7; font-weight: 800; font-size: 14px; padding: 11px 20px; border-radius: 999px; transition: transform 0.25s ease;" style-hover="transform: translateY(-2px);">View Book</a>
+            <a href="Resources.dc.html" style="text-decoration: none; display: inline-block; white-space: nowrap; border: 2px solid rgba(128,135,184,0.5); color: #4F577A; font-weight: 800; font-size: 14px; padding: 9px 18px; border-radius: 999px;" style-hover="background: rgba(128,135,184,0.1);">Caregiver Guide</a>
+          </div>
+        </div>
+      </article>
+      </sc-if>
+
+      <sc-if value="{{ show2 }}" hint-placeholder-val="{{ true }}">
+      <article style="background: #FFFCF7; border: 1px solid rgba(128,135,184,0.22); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 18px rgba(79,87,122,0.07); transition: transform 0.3s ease, box-shadow 0.3s ease;" style-hover="transform: translateY(-4px); box-shadow: 0 16px 32px rgba(79,87,122,0.14);">
+        <div style="background: linear-gradient(165deg, #EADAC4 0%, #DCC9AC 100%); padding: 28px 28px 24px; display: flex; justify-content: center;">
+          <div style="width: 178px; aspect-ratio: 3 / 4; background: linear-gradient(180deg, #FFFCF7 0%, #F3E7D7 100%); border-radius: 6px 14px 14px 6px; border-left: 7px solid #C9B696; box-shadow: 0 14px 26px rgba(50,51,60,0.22); padding: 16px 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative;">
+            <span style="font-size: 9px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #4F577A; background: rgba(128,135,184,0.16); padding: 3px 9px; border-radius: 999px;">Soft Landing</span>
+            <svg width="100" height="92" viewBox="0 0 90 80" fill="none" aria-hidden="true" style="margin-top: 8px;">
+              <path d="M22 26l2.3 5.6 6 .4-4.6 3.9 1.5 5.9-5.2-3.2-5.1 3.2 1.5-5.9-4.6-3.9 6-.4L22 26z" fill="#8087B8"/>
+              <path d="M68 22l2 4.8 5.2.4-4 3.4 1.3 5.1-4.5-2.8-4.4 2.8 1.3-5.1-4-3.4 5.2-.4 1.9-4.8z" fill="#DCA952"/>
+              <path d="M26 52c8 8 30 8 38-10" stroke="#8087B8" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 7"/>
+            </svg>
+            <span style="font-family: Lora, serif; font-weight: 600; font-size: 15px; line-height: 1.3; color: #32333C; text-align: center; margin-top: auto;">Where Did My Brother Go?</span>
+          </div>
+        </div>
+        <div style="padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 12px; flex: 1;">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <span style="font-size: 12px; font-weight: 800; color: #8087B8; background: rgba(128,135,184,0.13); padding: 5px 12px; border-radius: 999px;">Soft Landing Stories</span>
+            <span style="font-size: 12px; font-weight: 800; color: #4F577A; background: #F3E7D7; padding: 5px 12px; border-radius: 999px;">Ages 5–9</span>
+          </div>
+          <h2 style="margin: 0; font-family: Lora, serif; font-weight: 600; font-size: 23px; color: #32333C;">Where Did My Brother Go?</h2>
+          <p style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #DCA952;">Sibling separation · Foster care</p>
+          <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #4F577A;">Two siblings in different placements stay connected the way stars do — far apart, but part of the same sky.</p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 8px;">
+            <a href="Books.dc.html" style="text-decoration: none; display: inline-block; white-space: nowrap; background: #4F577A; color: #FFFCF7; font-weight: 800; font-size: 14px; padding: 11px 20px; border-radius: 999px; transition: transform 0.25s ease;" style-hover="transform: translateY(-2px);">View Book</a>
+            <a href="Resources.dc.html" style="text-decoration: none; display: inline-block; white-space: nowrap; border: 2px solid rgba(128,135,184,0.5); color: #4F577A; font-weight: 800; font-size: 14px; padding: 9px 18px; border-radius: 999px;" style-hover="background: rgba(128,135,184,0.1);">Caregiver Guide</a>
+          </div>
+        </div>
+      </article>
+      </sc-if>
+
+      <sc-if value="{{ show3 }}" hint-placeholder-val="{{ true }}">
+      <article style="background: #FFFCF7; border: 1px solid rgba(128,135,184,0.22); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 18px rgba(79,87,122,0.07); transition: transform 0.3s ease, box-shadow 0.3s ease;" style-hover="transform: translateY(-4px); box-shadow: 0 16px 32px rgba(79,87,122,0.14);">
+        <div style="background: linear-gradient(165deg, #C99A9A 0%, #B98484 100%); padding: 28px 28px 24px; display: flex; justify-content: center;">
+          <div style="width: 178px; aspect-ratio: 3 / 4; background: linear-gradient(180deg, #FFFCF7 0%, #F3E0DC 100%); border-radius: 6px 14px 14px 6px; border-left: 7px solid #A96E6E; box-shadow: 0 14px 26px rgba(50,51,60,0.22); padding: 16px 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative;">
+            <span style="font-size: 9px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #A96E6E; background: rgba(201,154,154,0.2); padding: 3px 9px; border-radius: 999px;">Rainbow Bridge</span>
+            <svg width="100" height="92" viewBox="0 0 90 80" fill="none" aria-hidden="true" style="margin-top: 8px;">
+              <path d="M14 58a31 31 0 0162 0" stroke="#C99A9A" stroke-width="5" stroke-linecap="round"/>
+              <path d="M22 58a23 23 0 0146 0" stroke="#DCA952" stroke-width="5" stroke-linecap="round"/>
+              <path d="M30 58a15 15 0 0130 0" stroke="#8087B8" stroke-width="5" stroke-linecap="round"/>
+              <path d="M45 14l1.8 4.4 4.7.3-3.6 3 1.2 4.6-4.1-2.5-4 2.5 1.2-4.6-3.6-3 4.7-.3L45 14z" fill="#F7D98B"/>
+              <ellipse cx="26" cy="68" rx="2.6" ry="3" fill="#A96E6E"/>
+              <circle cx="22.5" cy="64.5" r="1.3" fill="#A96E6E"/>
+              <circle cx="26" cy="63.4" r="1.3" fill="#A96E6E"/>
+              <circle cx="29.5" cy="64.5" r="1.3" fill="#A96E6E"/>
+              <ellipse cx="58" cy="70" rx="2.6" ry="3" fill="#A96E6E" opacity="0.55"/>
+              <circle cx="54.5" cy="66.5" r="1.3" fill="#A96E6E" opacity="0.55"/>
+              <circle cx="58" cy="65.4" r="1.3" fill="#A96E6E" opacity="0.55"/>
+              <circle cx="61.5" cy="66.5" r="1.3" fill="#A96E6E" opacity="0.55"/>
+            </svg>
+            <span style="font-family: Lora, serif; font-weight: 600; font-size: 15px; line-height: 1.3; color: #32333C; text-align: center; margin-top: auto;">Walking Rainbow Bridge</span>
+          </div>
+        </div>
+        <div style="padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 12px; flex: 1;">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <span style="font-size: 12px; font-weight: 800; color: #A96E6E; background: rgba(201,154,154,0.18); padding: 5px 12px; border-radius: 999px;">Rainbow Bridge Stories</span>
+            <span style="font-size: 12px; font-weight: 800; color: #4F577A; background: #F3E7D7; padding: 5px 12px; border-radius: 999px;">Ages 3–7</span>
+          </div>
+          <h2 style="margin: 0; font-family: Lora, serif; font-weight: 600; font-size: 23px; color: #32333C;">Walking Rainbow Bridge</h2>
+          <p style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #DCA952;">Pet loss · Grief &amp; memory</p>
+          <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #4F577A;">A gentle goodbye ritual for a much-loved pet, and the discovery that love can stay after loss.</p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 8px;">
+            <a href="Books.dc.html" style="text-decoration: none; display: inline-block; white-space: nowrap; background: #4F577A; color: #FFFCF7; font-weight: 800; font-size: 14px; padding: 11px 20px; border-radius: 999px; transition: transform 0.25s ease;" style-hover="transform: translateY(-2px);">View Book</a>
+            <a href="Resources.dc.html" style="text-decoration: none; display: inline-block; white-space: nowrap; border: 2px solid rgba(128,135,184,0.5); color: #4F577A; font-weight: 800; font-size: 14px; padding: 9px 18px; border-radius: 999px;" style-hover="background: rgba(128,135,184,0.1);">Caregiver Guide</a>
+          </div>
+        </div>
+      </article>
+      </sc-if>
+
+      <sc-if value="{{ show4 }}" hint-placeholder-val="{{ true }}">
+      <article style="background: #FFFCF7; border: 1px solid rgba(128,135,184,0.22); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 18px rgba(79,87,122,0.07); transition: transform 0.3s ease, box-shadow 0.3s ease;" style-hover="transform: translateY(-4px); box-shadow: 0 16px 32px rgba(79,87,122,0.14);">
+        <div style="background: linear-gradient(165deg, #4F577A 0%, #434A6D 100%); padding: 28px 28px 24px; display: flex; justify-content: center;">
+          <div style="width: 178px; aspect-ratio: 3 / 4; background: linear-gradient(180deg, #5D6590 0%, #4F577A 100%); border-radius: 6px 14px 14px 6px; border-left: 7px solid #3A4161; box-shadow: 0 14px 26px rgba(50,51,60,0.35); padding: 16px 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative;">
+            <span style="font-size: 9px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #F3E7D7; background: rgba(50,51,60,0.3); padding: 3px 9px; border-radius: 999px;">Soft Landing</span>
+            <svg width="92" height="92" viewBox="0 0 80 80" fill="none" aria-hidden="true" style="margin-top: 6px;">
+              <rect x="22" y="20" width="36" height="44" rx="9" fill="#F3E7D7"/>
+              <rect x="27" y="25" width="26" height="34" rx="5" fill="#6D74A6"/>
+              <path d="M40 25v34M27 42h26" stroke="#F3E7D7" stroke-width="2.4"/>
+              <circle cx="34" cy="33" r="4.2" fill="#F7D98B"/>
+              <path d="M48 50l1.2 2.9 3.1.2-2.4 2 .8 3-2.7-1.6-2.6 1.6.8-3-2.4-2 3.1-.2 1.1-2.9z" fill="#F7D98B"/>
+            </svg>
+            <span style="font-family: Lora, serif; font-weight: 600; font-size: 15px; line-height: 1.3; color: #FFFCF7; text-align: center; margin-top: auto;">The Room That Wasn’t Mine Yet</span>
+          </div>
+        </div>
+        <div style="padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 12px; flex: 1;">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <span style="font-size: 12px; font-weight: 800; color: #8087B8; background: rgba(128,135,184,0.13); padding: 5px 12px; border-radius: 999px;">Soft Landing Stories</span>
+            <span style="font-size: 12px; font-weight: 800; color: #4F577A; background: #F3E7D7; padding: 5px 12px; border-radius: 999px;">Ages 4–8</span>
+          </div>
+          <h2 style="margin: 0; font-family: Lora, serif; font-weight: 600; font-size: 23px; color: #32333C;">The Room That Wasn’t Mine Yet</h2>
+          <p style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #DCA952;">New placements · Feeling at home</p>
+          <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #4F577A;">A new room can feel strange before it feels safe. Night by night, a small light helps it become “mine.”</p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 8px;">
+            <a href="Books.dc.html" style="text-decoration: none; display: inline-block; white-space: nowrap; background: #4F577A; color: #FFFCF7; font-weight: 800; font-size: 14px; padding: 11px 20px; border-radius: 999px; transition: transform 0.25s ease;" style-hover="transform: translateY(-2px);">View Book</a>
+            <a href="Resources.dc.html" style="text-decoration: none; display: inline-block; white-space: nowrap; border: 2px solid rgba(128,135,184,0.5); color: #4F577A; font-weight: 800; font-size: 14px; padding: 9px 18px; border-radius: 999px;" style-hover="background: rgba(128,135,184,0.1);">Caregiver Guide</a>
+          </div>
+        </div>
+      </article>
+      </sc-if>
+
+      <sc-if value="{{ show5 }}" hint-placeholder-val="{{ true }}">
+      <article style="background: #FFFCF7; border: 1px solid rgba(128,135,184,0.22); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 18px rgba(79,87,122,0.07); transition: transform 0.3s ease, box-shadow 0.3s ease;" style-hover="transform: translateY(-4px); box-shadow: 0 16px 32px rgba(79,87,122,0.14);">
+        <div style="background: linear-gradient(165deg, #DCA952 0%, #C99238 100%); padding: 28px 28px 24px; display: flex; justify-content: center;">
+          <div style="width: 178px; aspect-ratio: 3 / 4; background: linear-gradient(180deg, #F7D98B 0%, #EBC36B 100%); border-radius: 6px 14px 14px 6px; border-left: 7px solid #B68633; box-shadow: 0 14px 26px rgba(50,51,60,0.25); padding: 16px 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative;">
+            <span style="font-size: 9px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #7A5A1E; background: rgba(255,252,247,0.55); padding: 3px 9px; border-radius: 999px;">Big Feelings</span>
+            <svg width="92" height="92" viewBox="0 0 80 80" fill="none" aria-hidden="true" style="margin-top: 6px;">
+              <path d="M12 64c14-6 42-6 56 0" stroke="#B68633" stroke-width="2.6" stroke-linecap="round"/>
+              <rect x="33" y="22" width="14" height="20" rx="6" fill="#FFFCF7" stroke="#B68633" stroke-width="2.2"/>
+              <path d="M36 22v-4h8v4" stroke="#B68633" stroke-width="2.2" stroke-linecap="round"/>
+              <rect x="36.5" y="42" width="7" height="6" rx="2" fill="#B68633"/>
+              <circle cx="40" cy="32" r="4.6" fill="#F7D98B" stroke="#B68633" stroke-width="1.4"/>
+              <path d="M60 18l1.2 2.9 3.1.2-2.4 2 .8 3-2.7-1.6-2.6 1.6.8-3-2.4-2 3.1-.2 1.1-2.9z" fill="#FFFCF7"/>
+            </svg>
+            <span style="font-family: Lora, serif; font-weight: 600; font-size: 15px; line-height: 1.3; color: #5C4416; text-align: center; margin-top: auto;">When Grown-Ups Leave</span>
+          </div>
+        </div>
+        <div style="padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 12px; flex: 1;">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <span style="font-size: 12px; font-weight: 800; color: #B68633; background: rgba(220,169,82,0.16); padding: 5px 12px; border-radius: 999px;">Big Feelings, Little Hearts</span>
+            <span style="font-size: 12px; font-weight: 800; color: #4F577A; background: #F3E7D7; padding: 5px 12px; border-radius: 999px;">Ages 5–9</span>
+          </div>
+          <h2 style="margin: 0; font-family: Lora, serif; font-weight: 600; font-size: 23px; color: #32333C;">When Grown-Ups Leave</h2>
+          <p style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #DCA952;">Separation · Abandonment feelings</p>
+          <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #4F577A;">A small lantern on a long path. A story for children whose grown-ups couldn’t stay — told without blame, full of warmth.</p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 8px;">
+            <a href="Books.dc.html" style="text-decoration: none; display: inline-block; white-space: nowrap; background: #4F577A; color: #FFFCF7; font-weight: 800; font-size: 14px; padding: 11px 20px; border-radius: 999px; transition: transform 0.25s ease;" style-hover="transform: translateY(-2px);">View Book</a>
+            <a href="Resources.dc.html" style="text-decoration: none; display: inline-block; white-space: nowrap; border: 2px solid rgba(128,135,184,0.5); color: #4F577A; font-weight: 800; font-size: 14px; padding: 9px 18px; border-radius: 999px;" style-hover="background: rgba(128,135,184,0.1);">Caregiver Guide</a>
+          </div>
+        </div>
+      </article>
+      </sc-if>
+
+      <sc-if value="{{ show6 }}" hint-placeholder-val="{{ true }}">
+      <article style="background: #FFFCF7; border: 1px solid rgba(128,135,184,0.22); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 18px rgba(79,87,122,0.07); transition: transform 0.3s ease, box-shadow 0.3s ease;" style-hover="transform: translateY(-4px); box-shadow: 0 16px 32px rgba(79,87,122,0.14);">
+        <div style="background: linear-gradient(165deg, #EADAC4 0%, #D9C5A6 100%); padding: 28px 28px 24px; display: flex; justify-content: center;">
+          <div style="width: 178px; aspect-ratio: 3 / 4; background: linear-gradient(180deg, #FFFCF7 0%, #EADAC4 100%); border-radius: 6px 14px 14px 6px; border-left: 7px solid #C9B696; box-shadow: 0 14px 26px rgba(50,51,60,0.22); padding: 16px 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative;">
+            <span style="font-size: 9px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #4F577A; background: rgba(128,135,184,0.16); padding: 3px 9px; border-radius: 999px;">Soft Landing</span>
+            <svg width="92" height="92" viewBox="0 0 80 80" fill="none" aria-hidden="true" style="margin-top: 6px;">
+              <rect x="24" y="28" width="32" height="34" rx="10" fill="#8087B8"/>
+              <path d="M30 28v-3a10 10 0 0120 0v3" stroke="#8087B8" stroke-width="3.4" fill="none"/>
+              <rect x="30" y="40" width="20" height="14" rx="5" fill="#F3E7D7"/>
+              <path d="M40 44.5l.9 2.1 2.3.2-1.7 1.5.5 2.2-2-1.2-1.9 1.2.5-2.2-1.7-1.5 2.2-.2.9-2.1z" fill="#DCA952"/>
+              <path d="M18 22l1.2 2.9 3.1.2-2.4 2 .8 3-2.7-1.6-2.6 1.6.8-3-2.4-2 3.1-.2 1.1-2.9z" fill="#DCA952"/>
+              <path d="M62 36l1 2.4 2.6.2-2 1.7.6 2.5-2.2-1.4-2.2 1.4.6-2.5-2-1.7 2.6-.2 1-2.4z" fill="#8087B8"/>
+            </svg>
+            <span style="font-family: Lora, serif; font-weight: 600; font-size: 15px; line-height: 1.3; color: #32333C; text-align: center; margin-top: auto;">The Backpack That Remembered</span>
+          </div>
+        </div>
+        <div style="padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 12px; flex: 1;">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <span style="font-size: 12px; font-weight: 800; color: #8087B8; background: rgba(128,135,184,0.13); padding: 5px 12px; border-radius: 999px;">Soft Landing Stories</span>
+            <span style="font-size: 12px; font-weight: 800; color: #4F577A; background: #F3E7D7; padding: 5px 12px; border-radius: 999px;">Ages 4–8</span>
+          </div>
+          <h2 style="margin: 0; font-family: Lora, serif; font-weight: 600; font-size: 23px; color: #32333C;">The Backpack That Remembered</h2>
+          <p style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #DCA952;">Keepsakes · Carrying memories</p>
+          <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #4F577A;">Everything a child carries from place to place holds a memory. A story about keepsakes, belonging, and what stays.</p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 8px;">
+            <a href="Books.dc.html" style="text-decoration: none; display: inline-block; white-space: nowrap; background: #4F577A; color: #FFFCF7; font-weight: 800; font-size: 14px; padding: 11px 20px; border-radius: 999px; transition: transform 0.25s ease;" style-hover="transform: translateY(-2px);">View Book</a>
+            <a href="Resources.dc.html" style="text-decoration: none; display: inline-block; white-space: nowrap; border: 2px solid rgba(128,135,184,0.5); color: #4F577A; font-weight: 800; font-size: 14px; padding: 9px 18px; border-radius: 999px;" style-hover="background: rgba(128,135,184,0.1);">Caregiver Guide</a>
+          </div>
+        </div>
+      </article>
+      </sc-if>
+    </div>
+
+    <sc-if value="{{ showEmpty }}" hint-placeholder-val="{{ false }}">
+      <div style="background: #F3E7D7; border-radius: 24px; padding: 56px 32px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px;">
+        <span aria-hidden="true" style="color: #DCA952; font-size: 22px;">✦</span>
+        <p style="margin: 0; font-family: Lora, serif; font-style: italic; font-size: 22px; color: #4F577A; max-width: 480px; text-wrap: pretty;">These stories are still being written, gently.</p>
+        <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #4F577A; max-width: 440px;">New books from The Way I See It are on their way. In the meantime, our free resources may help.</p>
+        <a href="Resources.dc.html" style="text-decoration: none; display: inline-block; white-space: nowrap; background: #4F577A; color: #FFFCF7; font-weight: 800; font-size: 14px; padding: 12px 24px; border-radius: 999px; margin-top: 6px;">Browse free resources</a>
+      </div>
+    </sc-if>
+  </section>
+
+  <!-- You might also need -->
+  <section style="background: #F3E7D7;">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 64px 32px; display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap;">
+      <div style="display: flex; flex-direction: column; gap: 10px; max-width: 560px;">
+        <h2 style="margin: 0; font-family: Lora, serif; font-weight: 600; font-size: 28px; color: #32333C;">You might also need</h2>
+        <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #4F577A;">Every book pairs with free printables and conversation guides — gentle resources for hard moments.</p>
+      </div>
+      <a href="Resources.dc.html" style="text-decoration: none; display: inline-block; white-space: nowrap; background: linear-gradient(135deg, #DCA952, #C99238); color: #FFFCF7; font-weight: 800; font-size: 15px; padding: 15px 28px; border-radius: 999px; box-shadow: 0 6px 16px rgba(220,169,82,0.4); transition: transform 0.25s ease;" style-hover="transform: translateY(-2px);">Visit the Resource Library</a>
+    </div>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,460px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { filter: "All" };
+
+  renderVals() {
+    const labels = ["All", "Foster Care", "Grief", "Big Feelings", "Disability", "Separation", "Caregiver Guides"];
+    const tags = {
+      1: ["Foster Care", "Separation", "Caregiver Guides"],
+      2: ["Foster Care", "Separation", "Caregiver Guides"],
+      3: ["Grief", "Caregiver Guides"],
+      4: ["Foster Care", "Big Feelings", "Caregiver Guides"],
+      5: ["Separation", "Big Feelings", "Caregiver Guides"],
+      6: ["Foster Care", "Grief", "Caregiver Guides"],
+    };
+    const f = this.state.filter;
+    const visible = (id) => f === "All" || tags[id].includes(f);
+    const base = {
+      fontFamily: "Nunito, sans-serif", fontWeight: 700, fontSize: "14px",
+      padding: "10px 20px", borderRadius: "999px", cursor: "pointer",
+      transition: "background 0.25s ease, color 0.25s ease, border-color 0.25s ease",
+    };
+    const filters = labels.map((label) => ({
+      label,
+      pick: () => this.setState({ filter: label }),
+      style: label === f
+        ? { ...base, background: "#4F577A", color: "#FFFCF7", border: "1.5px solid #4F577A", boxShadow: "0 4px 12px rgba(79,87,122,0.3)" }
+        : { ...base, background: "#FFFCF7", color: "#4F577A", border: "1.5px solid rgba(128,135,184,0.45)" },
+    }));
+    const shows = [1, 2, 3, 4, 5, 6].map(visible);
+    return {
+      filters,
+      show1: shows[0], show2: shows[1], show3: shows[2],
+      show4: shows[3], show5: shows[4], show6: shows[5],
+      showEmpty: shows.every((s) => !s),
+    };
+  }
+}
+</script>
+</body>
+</html>
